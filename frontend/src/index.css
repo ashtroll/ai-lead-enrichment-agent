@@ -1,0 +1,111 @@
+@import 'tailwindcss';
+
+:root {
+  --paper: #f8f7f3;
+  --sheet: #fffefb;
+  --ink: #1c1b18;
+  --quiet: #67635a;
+  --line: #dcd8cd;
+  --accent: #1f3fa8;
+  --on-accent: #ffffff;
+  --good: #2c6a40;
+  --warn: #8a5800;
+  --bad: #a42c22;
+  --chart-in: #3d5cc8;
+  --chart-out: #b07420;
+  color-scheme: light;
+}
+
+:root[data-theme='dark'] {
+  --paper: #191a1d;
+  --sheet: #212327;
+  --ink: #ebe8e1;
+  --quiet: #a6a299;
+  --line: #383a40;
+  --accent: #a3b5ff;
+  --on-accent: #14182b;
+  --good: #86c79a;
+  --warn: #e0b060;
+  --bad: #f09488;
+  --chart-in: #6e8bf0;
+  --chart-out: #b98230;
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-paper: var(--paper);
+  --color-sheet: var(--sheet);
+  --color-ink: var(--ink);
+  --color-quiet: var(--quiet);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-on-accent: var(--on-accent);
+  --color-good: var(--good);
+  --color-warn: var(--warn);
+  --color-bad: var(--bad);
+  --color-chart-in: var(--chart-in);
+  --color-chart-out: var(--chart-out);
+  --font-sans: 'Instrument Sans Variable', system-ui, sans-serif;
+  --font-serif: 'Newsreader Variable', Georgia, serif;
+}
+
+@layer base {
+  body {
+    @apply bg-paper font-sans text-[15px] leading-relaxed text-ink antialiased;
+  }
+  h1,
+  h2 {
+    @apply font-serif text-balance;
+    font-optical-sizing: auto;
+  }
+  h1 {
+    @apply text-4xl leading-[1.12] font-normal tracking-[-0.015em] sm:text-[2.9rem];
+  }
+  h2 {
+    @apply text-[1.45rem] leading-snug font-medium;
+  }
+  button:not(:disabled) {
+    @apply cursor-pointer;
+  }
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-accent;
+  }
+  th {
+    @apply text-left font-medium text-quiet;
+  }
+  table {
+    @apply tabular-nums;
+  }
+  ::selection {
+    background: color-mix(in srgb, var(--accent) 25%, transparent);
+  }
+}
+
+@layer components {
+  .link {
+    @apply text-accent underline decoration-accent/35 underline-offset-[3px] transition-colors hover:decoration-accent;
+  }
+  .btn {
+    @apply inline-flex items-center justify-center rounded-md border border-line bg-sheet px-3.5 py-2 text-sm font-medium transition-colors hover:border-quiet disabled:opacity-50;
+  }
+  .btn-primary {
+    @apply border-accent bg-accent text-on-accent hover:border-accent hover:bg-accent/90;
+  }
+  .field {
+    @apply rounded-md border border-line bg-sheet px-3 py-2 text-[15px] placeholder:text-quiet/70 focus:border-accent focus:outline-none;
+  }
+  .ledger {
+    @apply w-full border-collapse text-sm;
+  }
+  .ledger th,
+  .ledger td {
+    @apply border-b border-line py-2.5 pr-5 align-top last:pr-0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
