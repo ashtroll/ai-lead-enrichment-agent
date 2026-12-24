@@ -1,0 +1,268 @@
+[
+  {
+    "domain": "postman.com",
+    "company_name": "Postman",
+    "overview": "Postman is an API platform that simplifies each step of the API lifecycle, enabling developers to build, test, and manage APIs efficiently. It provides tools for design, testing, monitoring, and governance across teams and organizations.",
+    "target_audience": "Developers, API teams, and organizations that build, test, and manage APIs, including individuals, teams, and enterprises.",
+    "contact_emails": [
+      "info@postman.com",
+      "help@postman.com",
+      "info-jp@postman.com"
+    ],
+    "leadership": [
+      {
+        "name": "Abhinav Asthana",
+        "role": "CEO & Co-Founder",
+        "linkedin_url": "https://www.linkedin.com/in/abhinavasthana",
+        "source": "first_party",
+        "source_url": "https://postman.com/company/about-postman/",
+        "corroborating_urls": []
+      },
+      {
+        "name": "Ankit Sobti",
+        "role": "Co-Founder",
+        "linkedin_url": "https://www.linkedin.com/in/ankit-sobti",
+        "source": "first_party",
+        "source_url": "https://postman.com/company/about-postman/",
+        "corroborating_urls": []
+      },
+      {
+        "name": "Abhijit Kane",
+        "role": "Co-Founder",
+        "linkedin_url": "https://in.linkedin.com/in/abhijitkane",
+        "source": "first_party",
+        "source_url": "https://postman.com/company/about-postman/",
+        "corroborating_urls": []
+      }
+    ],
+    "confidence_score": 0.88,
+    "source_urls": [
+      "https://postman.com",
+      "https://postman.com/company/about-postman/",
+      "https://www.postman.com/company/contact-sales/",
+      "https://postman.com/pricing/",
+      "https://postman.com/product/",
+      "https://postman.com/company/press-media/"
+    ],
+    "evidence": [
+      {
+        "field": "company_name",
+        "snippet": "Postman is an API platform for building and using APIs.",
+        "source_url": "https://postman.com/company/about-postman/"
+      },
+      {
+        "field": "target_audience",
+        "snippet": "Postman simplifies each step of the API lifecycle and streamlines collaboration so you can create better APIs—faster.",
+        "source_url": "https://postman.com/company/about-postman/"
+      },
+      {
+        "field": "leadership",
+        "snippet": "side project to solve a specific problem: Abhinav Asthana, Postman's CEO and co-founder, set out to create a tool that would simplify the API testing process.",
+        "source_url": "https://postman.com/company/about-postman/"
+      },
+      {
+        "field": "leadership",
+        "snippet": "recruited two of his former colleagues, Ankit Sobti and Abhijit Kane, to help him create Postman, Inc. Postman is now the world's leading API platform,",
+        "source_url": "https://postman.com/company/about-postman/"
+      },
+      {
+        "field": "leadership",
+        "snippet": "his former colleagues, Ankit Sobti and Abhijit Kane, to help him create Postman, Inc. Postman is now the world's leading API platform, and the three founders",
+        "source_url": "https://postman.com/company/about-postman/"
+      },
+      {
+        "field": "contact_emails",
+        "snippet": "info@postman.com",
+        "source_url": "https://postman.com/company/about-postman/"
+      },
+      {
+        "field": "contact_emails",
+        "snippet": "help@postman.com",
+        "source_url": "https://www.postman.com/company/contact-sales/"
+      },
+      {
+        "field": "contact_emails",
+        "snippet": "info-jp@postman.com",
+        "source_url": "https://postman.com/company/about-postman/"
+      }
+    ],
+    "missing_fields": [],
+    "extraction_timestamp": "2026-12-24T21:44:13.413929Z",
+    "processing_status": "success",
+    "error_reason": null,
+    "external_search_used": false
+  },
+  {
+    "domain": "supabase.com",
+    "company_name": "Supabase",
+    "overview": "Supabase is a Postgres development platform that provides a full Postgres database along with authentication, data APIs, realtime, storage, and edge functions. It offers instant ready-to-use REST APIs and vector embeddings integration for developers building applications.",
+    "target_audience": "Developers building web, mobile, and backend applications who need a managed Postgres database with integrated authentication, storage, and realtime capabilities.",
+    "contact_emails": [
+      "legal@supabase.com",
+      "privacy@supabase.com",
+      "security@supabase.com",
+      "abuse@supabase.com",
+      "help-events@supabase.com"
+    ],
+    "leadership": [
+      {
+        "name": "Paul Copplestone",
+        "role": "Co-founder & CEO",
+        "linkedin_url": "https://www.linkedin.com/in/paulcopplestone",
+        "source": "external_search",
+        "source_url": "https://theorg.com/org/supabase/teams/solutions-architecture",
+        "corroborating_urls": [
+          "https://algoturk.com/brief/supabase-com",
+          "https://corpdigest.com/compare/mongodb-vs-supabase/leadership-and-history",
+          "https://presspool.ai/founders/paul-copplestone-supabase"
+        ]
+      },
+      {
+        "name": "Ant Wilson",
+        "role": "Co-founder & CTO",
+        "linkedin_url": null,
+        "source": "external_search",
+        "source_url": "https://algoturk.com/brief/supabase-com",
+        "corroborating_urls": [
+          "https://corpdigest.com/compare/mongodb-vs-supabase/leadership-and-history"
+        ]
+      }
+    ],
+    "confidence_score": 0.85,
+    "source_urls": [
+      "https://supabase.com",
+      "https://supabase.com/company",
+      "https://supabase.com/support",
+      "https://supabase.com/pricing",
+      "https://supabase.com/features",
+      "https://supabase.com/contact-us",
+      "https://supabase.com/privacy",
+      "https://supabase.com/blog/supabase-series-f"
+    ],
+    "evidence": [
+      {
+        "field": "company_name",
+        "snippet": "Supabase | The Postgres Development Platform",
+        "source_url": "https://supabase.com"
+      },
+      {
+        "field": "overview",
+        "snippet": "Start your project with a Postgres database. Add Authentication, Data APIs, Edge Functions, Realtime Data, Storage, and Vector embeddings.",
+        "source_url": "https://supabase.com"
+      },
+      {
+        "field": "target_audience",
+        "snippet": "Build in a weekend Scale to millions",
+        "source_url": "https://supabase.com"
+      },
+      {
+        "field": "leadership",
+        "snippet": "Paul Copplestone, CEO & Co-Founder - Anthony Wilson, Co-founder & CTO - Rory Wilding, Coo/cco - Scott Buxton, Chief Financial",
+        "source_url": "https://theorg.com/org/supabase/teams/solutions-architecture"
+      },
+      {
+        "field": "leadership",
+        "snippet": "Ant WilsonFounder CTO and Co-Founder Who We Hire at Supabase (blog) ↗ * Sugu Sougoumarane [...] Head of Multigres",
+        "source_url": "https://algoturk.com/brief/supabase-com"
+      },
+      {
+        "field": "contact_emails",
+        "snippet": "legal@supabase.com",
+        "source_url": "https://supabase.com/contact-us"
+      },
+      {
+        "field": "contact_emails",
+        "snippet": "privacy@supabase.com",
+        "source_url": "https://supabase.com/contact-us"
+      },
+      {
+        "field": "contact_emails",
+        "snippet": "security@supabase.com",
+        "source_url": "https://supabase.com/contact-us"
+      },
+      {
+        "field": "contact_emails",
+        "snippet": "abuse@supabase.com",
+        "source_url": "https://supabase.com/contact-us"
+      },
+      {
+        "field": "contact_emails",
+        "snippet": "help-events@supabase.com",
+        "source_url": "https://supabase.com/contact-us"
+      }
+    ],
+    "missing_fields": [
+      "leadership.linkedin_url"
+    ],
+    "extraction_timestamp": "2026-12-24T21:44:37.762108Z",
+    "processing_status": "success",
+    "error_reason": null,
+    "external_search_used": true
+  },
+  {
+    "domain": "vapi.ai",
+    "company_name": "Vapi",
+    "overview": "Vapi builds advanced voice AI agents that can be deployed and improved quickly by developers and enterprises. The platform offers orchestration, real-time monitoring, and enterprise-grade configurability for scalable voice interactions.",
+    "target_audience": "Developers and engineering teams building voice agents for enterprises, including Fortune 100 companies and large-scale customer support operations.",
+    "contact_emails": [
+      "support@vapi.ai"
+    ],
+    "leadership": [
+      {
+        "name": "Jordan Dearsley",
+        "role": "Founder & CEO",
+        "linkedin_url": null,
+        "source": "first_party",
+        "source_url": "https://vapi.ai/vapicon-2026",
+        "corroborating_urls": []
+      },
+      {
+        "name": "Nikhil Gupta",
+        "role": "Founder & CTO",
+        "linkedin_url": "https://www.linkedin.com/in/nikhilro",
+        "source": "first_party",
+        "source_url": "https://vapi.ai/vapicon-2026",
+        "corroborating_urls": []
+      }
+    ],
+    "confidence_score": 0.72,
+    "source_urls": [
+      "https://vapi.ai",
+      "https://vapi.ai/pricing",
+      "https://vapi.ai/platform",
+      "https://vapi.ai/privacy",
+      "https://vapi.ai/vapicon-2026",
+      "https://vapi.ai/vapicon",
+      "https://vapi.ai/vapicon/speakers"
+    ],
+    "evidence": [
+      {
+        "field": "company_name",
+        "snippet": "Vapi - Build Advanced Voice AI Agents",
+        "source_url": "https://vapi.ai"
+      },
+      {
+        "field": "leadership",
+        "snippet": "Attendees from Speakers from Our 2026 Speakers Jordan Dearsley Founder & CEO @ Vapi Nikhil Gupta Founder & CTO @ Vapi Harrison Chase Co-Founder & CEO @ Langchain Guillermo",
+        "source_url": "https://vapi.ai/vapicon-2026"
+      },
+      {
+        "field": "leadership",
+        "snippet": "Speakers Jordan Dearsley Founder & CEO @ Vapi Nikhil Gupta Founder & CTO @ Vapi Harrison Chase Co-Founder & CEO @ Langchain Guillermo Rauch CEO @Vercel Scott Stephenson",
+        "source_url": "https://vapi.ai/vapicon-2026"
+      },
+      {
+        "field": "contact_emails",
+        "snippet": "support@vapi.ai",
+        "source_url": "https://vapi.ai/privacy"
+      }
+    ],
+    "missing_fields": [
+      "leadership.linkedin_url"
+    ],
+    "extraction_timestamp": "2026-12-24T21:45:02.076527Z",
+    "processing_status": "success",
+    "error_reason": null,
+    "external_search_used": true
+  }
+]
