@@ -21,11 +21,14 @@ _ROLE_ALIASES = {
     "chief executive officer": "ceo", "chief technology officer": "cto", "chief technical officer": "cto",
     "chief financial officer": "cfo", "chief operating officer": "coo", "chief product officer": "cpo",
     "chief marketing officer": "cmo", "chief revenue officer": "cro", "vice president": "vp",
+    "chief information security officer": "ciso", "chief information officer": "cio",
+    "chief security officer": "cso", "chief human resources officer": "chro",
     "chief executive": "ceo", "co founder": "founder", "cofounder": "founder",
 }
+_C_LEVEL = r"c(?:[efotpmrisdc]|is|hr)o"  # ceo, cfo, cto, ... plus ciso and chro
 # Checked against normalised roles, where "Chief Executive Officer" is already "ceo".
 _SENIOR_ROLE_RE = re.compile(
-    r"\b(founder|chief|c[efotpmr]o|cpto|president|vp|head|director|general manager|managing partner|chair(man|woman|person)?)\b"
+    rf"\b(founder|chief|{_C_LEVEL}|cpto|president|vp|head|director|general manager|general counsel|managing partner|chair(man|woman|person)?)\b"
 )
 _STAFF_SECTION_RE = re.compile(r"\b(our team|leadership|executive team|founders|management team)\b")
 _INVESTOR_SECTION_RE = re.compile(r"\b(investors|backed by|advisors)\b")
@@ -136,7 +139,7 @@ def _tied_to_company(company: str, before: str, after: str) -> bool:
     The company merely being mentioned nearby is not enough: customer quotes do that too.
     """
     name = re.escape(company)
-    title = r"(?:founder|ceo|cto|cfo|coo|cpo|cmo|cro|president|vp|head|director)s?"
+    title = rf"(?:founder|{_C_LEVEL}|president|vp|head|director|general counsel)s?"
     return bool(
         re.search(rf"\b{name} (?:\w+ ){{0,3}}{title} $", before[-80:])
         or re.match(rf" {name} (?:\w+ ){{0,2}}{title}\b", after)

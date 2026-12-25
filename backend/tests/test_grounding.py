@@ -1,4 +1,6 @@
 """Every case here is something the model really did, or a trap found on a real site."""
+import pytest
+
 from app.extraction.grounding import find_linkedin, ground_evidence, ground_leadership
 from app.schemas.company import EvidenceSnippet, LLMLeader
 
@@ -88,3 +90,11 @@ def test_altered_quotes_are_dropped_and_wrong_urls_corrected(make_page):
         EvidenceSnippet(field="overview", snippet="builds submarines", source_url="https://acme.com/about"),
     ], [page])
     assert [(e.snippet, e.source_url) for e in kept] == [("builds rockets for space agencies", "https://acme.com/about")]
+
+
+@pytest.mark.parametrize(("role", "on_page"), [
+    ("CISO", "Chief Information Security Officer"), ("Chief Information Security Officer", "CISO"),
+    ("CIO", "CIO"), ("CHRO", "CHRO"), ("General Counsel", "General Counsel"),
+])
+def test_every_executive_title_counts_as_leadership(make_page, role, on_page):
+    assert [p.name for p in check("Jane Doe", role, [make_page(f"Jane Doe, {on_page}")]).accepted] == ["Jane Doe"]
