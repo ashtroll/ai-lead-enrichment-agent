@@ -99,7 +99,7 @@ The tests need no keys and no internet. The crawler tests drive real Chromium ag
       "corroborating_urls": []          // the other agreeing sites, for external_search
     }
   ],
-  "confidence_score": 0.88,
+  "confidence_score": 1.0,
   "source_urls": ["..."],
   "evidence": [{ "field": "overview", "snippet": "Exact quote", "source_url": "..." }],
   "missing_fields": [],
@@ -124,7 +124,7 @@ Missing information is `null` or an empty list. It is never filled with a guess.
 
 Token counts are the ones Groq returns with each response. Groq does not return a price, so cost is an estimate: tokens multiplied by the list prices in [`pricing.py`](backend/app/extraction/pricing.py). A model without a listed price shows no cost instead of a guess. Failed calls are recorded too.
 
-The run behind the included `output.json` took just under two minutes and made 5 successful Groq calls: 19,014 input and 1,808 output tokens, about **$0.0039** for three companies. The main model's daily quota was already used up by development, so every one of those calls was answered by the fallback, `openai/gpt-oss-20b`.
+The run behind the included `output.json` took 93 seconds and made 5 successful calls to `openai/gpt-oss-120b`: 18,848 input and 3,971 output tokens, about **$0.0090** for three companies. A sixth call was rate limited, and the agent waited and tried again.
 
 ## Known limitations
 

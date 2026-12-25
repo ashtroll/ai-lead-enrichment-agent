@@ -2,8 +2,8 @@
   {
     "domain": "postman.com",
     "company_name": "Postman",
-    "overview": "Postman is an API platform that simplifies each step of the API lifecycle, enabling developers to build, test, and manage APIs efficiently. It provides tools for design, testing, monitoring, and governance across teams and organizations.",
-    "target_audience": "Developers, API teams, and organizations that build, test, and manage APIs, including individuals, teams, and enterprises.",
+    "overview": "Postman is an API platform for building and using APIs. It simplifies each step of the API lifecycle and streamlines collaboration so teams can create better APIs faster.",
+    "target_audience": "Developers, API teams, and enterprises that build, manage, and distribute APIs.",
     "contact_emails": [
       "info@postman.com",
       "help@postman.com",
@@ -35,7 +35,7 @@
         "corroborating_urls": []
       }
     ],
-    "confidence_score": 0.88,
+    "confidence_score": 1.0,
     "source_urls": [
       "https://postman.com",
       "https://postman.com/company/about-postman/",
@@ -51,8 +51,13 @@
         "source_url": "https://postman.com/company/about-postman/"
       },
       {
+        "field": "overview",
+        "snippet": "Postman is an API platform for building and using APIs.",
+        "source_url": "https://postman.com/company/about-postman/"
+      },
+      {
         "field": "target_audience",
-        "snippet": "Postman simplifies each step of the API lifecycle and streamlines collaboration so you can create better APIs—faster.",
+        "snippet": "The Postman API Platform delivers high productivity for developers, great quality for APIs, and airtight governance for organizations across the world.",
         "source_url": "https://postman.com/company/about-postman/"
       },
       {
@@ -87,7 +92,7 @@
       }
     ],
     "missing_fields": [],
-    "extraction_timestamp": "2026-12-24T21:44:13.413929Z",
+    "extraction_timestamp": "2026-12-25T09:24:43.521031Z",
     "processing_status": "success",
     "error_reason": null,
     "external_search_used": false
@@ -95,8 +100,8 @@
   {
     "domain": "supabase.com",
     "company_name": "Supabase",
-    "overview": "Supabase is a Postgres development platform that provides a full Postgres database along with authentication, data APIs, realtime, storage, and edge functions. It offers instant ready-to-use REST APIs and vector embeddings integration for developers building applications.",
-    "target_audience": "Developers building web, mobile, and backend applications who need a managed Postgres database with integrated authentication, storage, and realtime capabilities.",
+    "overview": "Supabase provides a Postgres-based development platform that offers databases, authentication, real-time data, storage, edge functions and vector embeddings. It lets developers start a project in minutes and scale it to millions of users.",
+    "target_audience": "Developers and product teams building web, mobile or AI applications, including startups and fast-growing companies that need a scalable backend.",
     "contact_emails": [
       "legal@supabase.com",
       "privacy@supabase.com",
@@ -107,24 +112,44 @@
     "leadership": [
       {
         "name": "Paul Copplestone",
-        "role": "Co-founder & CEO",
+        "role": "CEO & Co-Founder",
         "linkedin_url": "https://www.linkedin.com/in/paulcopplestone",
         "source": "external_search",
-        "source_url": "https://theorg.com/org/supabase/teams/solutions-architecture",
+        "source_url": "https://www.boringbusinessnerd.com/startups/supabase",
         "corroborating_urls": [
-          "https://algoturk.com/brief/supabase-com",
-          "https://corpdigest.com/compare/mongodb-vs-supabase/leadership-and-history",
+          "https://theorg.com/org/supabase/teams/solutions-architecture",
+          "https://www.linkedin.com/company/supabase",
           "https://presspool.ai/founders/paul-copplestone-supabase"
         ]
       },
       {
         "name": "Ant Wilson",
-        "role": "Co-founder & CTO",
+        "role": "Co-Founder & CTO",
         "linkedin_url": null,
         "source": "external_search",
-        "source_url": "https://algoturk.com/brief/supabase-com",
+        "source_url": "https://www.boringbusinessnerd.com/startups/supabase",
         "corroborating_urls": [
-          "https://corpdigest.com/compare/mongodb-vs-supabase/leadership-and-history"
+          "https://www.linkedin.com/company/supabase"
+        ]
+      },
+      {
+        "name": "Scott Buxton",
+        "role": "Chief Financial Officer",
+        "linkedin_url": "https://www.linkedin.com/in/scbuxton",
+        "source": "external_search",
+        "source_url": "https://theorg.com/org/supabase/teams/solutions-architecture",
+        "corroborating_urls": [
+          "https://www.linkedin.com/company/supabase"
+        ]
+      },
+      {
+        "name": "Bil Harmer",
+        "role": "CISO",
+        "linkedin_url": null,
+        "source": "external_search",
+        "source_url": "https://theorg.com/org/supabase/teams/solutions-architecture",
+        "corroborating_urls": [
+          "https://www.linkedin.com/company/supabase"
         ]
       }
     ],
@@ -152,18 +177,28 @@
       },
       {
         "field": "target_audience",
-        "snippet": "Build in a weekend Scale to millions",
+        "snippet": "Trusted by fast-growing companies worldwide",
         "source_url": "https://supabase.com"
       },
       {
         "field": "leadership",
-        "snippet": "Paul Copplestone, CEO & Co-Founder - Anthony Wilson, Co-founder & CTO - Rory Wilding, Coo/cco - Scott Buxton, Chief Financial",
+        "snippet": "Paul Copplestone: Co-Founder & CEO of Supabase. Former Co-Founder & CTO of Nimbus For Work. * Ant Wilson: Co-Founder",
+        "source_url": "https://www.boringbusinessnerd.com/startups/supabase"
+      },
+      {
+        "field": "leadership",
+        "snippet": "Ant Wilson: Co-Founder & CTO of Supabase. Former Co-Founder & CTO of Crypto Squad. * Chris Copplestone: Group CFO",
+        "source_url": "https://www.boringbusinessnerd.com/startups/supabase"
+      },
+      {
+        "field": "leadership",
+        "snippet": "Scott Buxton, Chief Financial Officer - Tracy Lane, General Counsel - Bil Harmer, CISO - Chris Caruso, Chief of Staff",
         "source_url": "https://theorg.com/org/supabase/teams/solutions-architecture"
       },
       {
         "field": "leadership",
-        "snippet": "Ant WilsonFounder CTO and Co-Founder Who We Hire at Supabase (blog) ↗ * Sugu Sougoumarane [...] Head of Multigres",
-        "source_url": "https://algoturk.com/brief/supabase-com"
+        "snippet": "Bil Harmer, CISO - Chris Caruso, Chief of Staff",
+        "source_url": "https://theorg.com/org/supabase/teams/solutions-architecture"
       },
       {
         "field": "contact_emails",
@@ -194,7 +229,7 @@
     "missing_fields": [
       "leadership.linkedin_url"
     ],
-    "extraction_timestamp": "2026-12-24T21:44:37.762108Z",
+    "extraction_timestamp": "2026-12-25T09:25:05.180319Z",
     "processing_status": "success",
     "error_reason": null,
     "external_search_used": true
@@ -202,8 +237,8 @@
   {
     "domain": "vapi.ai",
     "company_name": "Vapi",
-    "overview": "Vapi builds advanced voice AI agents that can be deployed and improved quickly by developers and enterprises. The platform offers orchestration, real-time monitoring, and enterprise-grade configurability for scalable voice interactions.",
-    "target_audience": "Developers and engineering teams building voice agents for enterprises, including Fortune 100 companies and large-scale customer support operations.",
+    "overview": "Vapi provides a platform for building, deploying, and managing voice AI agents that handle calls and conversations. It offers infrastructure-free development with low-latency, enterprise-grade features such as SIP support, observability, and compliance controls.",
+    "target_audience": "Developers and engineering teams building voice agents, as well as enterprises that need scalable, secure voice AI solutions.",
     "contact_emails": [
       "support@vapi.ai"
     ],
@@ -225,7 +260,7 @@
         "corroborating_urls": []
       }
     ],
-    "confidence_score": 0.72,
+    "confidence_score": 0.95,
     "source_urls": [
       "https://vapi.ai",
       "https://vapi.ai/pricing",
@@ -240,6 +275,16 @@
         "field": "company_name",
         "snippet": "Vapi - Build Advanced Voice AI Agents",
         "source_url": "https://vapi.ai"
+      },
+      {
+        "field": "overview",
+        "snippet": "Your agents, your rules. Build, deploy, and improve voice agents as fast as you ship.",
+        "source_url": "https://vapi.ai"
+      },
+      {
+        "field": "target_audience",
+        "snippet": "Built for developers, ready for business.",
+        "source_url": "https://vapi.ai/platform"
       },
       {
         "field": "leadership",
@@ -260,7 +305,7 @@
     "missing_fields": [
       "leadership.linkedin_url"
     ],
-    "extraction_timestamp": "2026-12-24T21:45:02.076527Z",
+    "extraction_timestamp": "2026-12-25T09:25:27.987133Z",
     "processing_status": "success",
     "error_reason": null,
     "external_search_used": true
