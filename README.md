@@ -16,6 +16,17 @@ A real result for `postman.com`, `supabase.com` and `vapi.ai` is in [`output/out
 - **Confidence is calculated, not self-reported.** It is a sum of what was found and how well it is backed. The dashboard shows the parts.
 - **One bad domain never stops the rest.** Every company ends as `success`, `partial`, `failed`, `blocked` or `no_content`, with a reason.
 
+## Where to find each requirement
+
+| Requirement | Code |
+| --- | --- |
+| Headless browsing, subpage discovery | [`crawler/browser.py`](backend/app/crawler/browser.py), [`crawler/discovery.py`](backend/app/crawler/discovery.py) |
+| Cleaning before the LLM, no raw HTML | [`crawler/content.py`](backend/app/crawler/content.py) |
+| Strict structured output, Pydantic | [`extraction/prompts.py`](backend/app/extraction/prompts.py), [`schemas/company.py`](backend/app/schemas/company.py) |
+| Timeouts, 404s, blockers, rate limits | [`crawler/browser.py`](backend/app/crawler/browser.py), [`extraction/groq_client.py`](backend/app/extraction/groq_client.py), [`services/job_service.py`](backend/app/services/job_service.py) |
+| Bonus: web search and agent loop | [`agents/`](backend/app/agents) |
+| Bonus: tokens and cost per domain | [`extraction/pricing.py`](backend/app/extraction/pricing.py), [`services/usage_service.py`](backend/app/services/usage_service.py) |
+
 ## Stack
 
 | Part | Choice |
@@ -35,7 +46,7 @@ You need Python 3.12, Node 20.19 or newer, and a [Groq API key](https://console.
 ```bash
 python -m venv .venv
 source .venv/bin/activate          # Windows PowerShell: .venv\Scripts\Activate.ps1
-pip install -r backend/requirements.txt
+pip install -r requirements.txt
 playwright install chromium
 
 cp .env.example .env               # then set GROQ_API_KEY, and TAVILY_API_KEY if you have one
@@ -81,7 +92,7 @@ The tests need no keys and no internet. The crawler tests drive real Chromium ag
   "leadership": [
     {
       "name": "Abhinav Asthana",
-      "role": "CEO & co-founder",
+      "role": "CEO & Co-Founder",
       "linkedin_url": "https://www.linkedin.com/in/abhinavasthana",
       "source": "first_party",          // or "external_search"
       "source_url": "https://postman.com/company/about-postman/",
@@ -94,7 +105,7 @@ The tests need no keys and no internet. The crawler tests drive real Chromium ag
   "missing_fields": [],
   "processing_status": "success",       // partial, failed, blocked, no_content
   "error_reason": null,
-  "external_search_used": true,
+  "external_search_used": false,
   "extraction_timestamp": "2026-12-25T00:00:00Z"
 }
 ```
@@ -119,6 +130,7 @@ The run behind the included `output.json` took just under two minutes and made 5
 
 - **Groq's free tier is tight.** It allows 8,000 tokens a minute and 200,000 a day per model, so companies run one at a time and the agent sometimes waits. When the main model's daily quota is gone it uses the smaller fallback model, which writes plainer summaries.
 - **Page text is capped** at about 14,000 characters per company to fit that limit, so details deep in a long page can be missed.
+- **Numbered pages count as one page.** `/team?page=2` is treated as `/team`. The crawler cannot loop through page numbers, but a team list split over several pages is read only from the first.
 - **Bot protection is respected, not bypassed.** Such sites are reported as `blocked`.
 - **Grounding checks text, not truth.** It proves that a source says something. If the source is out of date, so is the profile.
 - **Third-party corroboration is imperfect.** Two directory sites may have copied each other, which is why those people score lower and are labelled.

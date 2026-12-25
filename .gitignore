@@ -44,3 +44,4 @@ Thumbs.db
 
 # Browser-testing scratch output
 .playwright-mcp/
+*.tsbuildinfo
