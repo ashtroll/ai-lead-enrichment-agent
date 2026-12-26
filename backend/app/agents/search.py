@@ -35,7 +35,7 @@ class TavilySearchClient:
 
     async def search_linkedin(self, people: list[str], company_name: str | None) -> list[dict]:
         return await self._run([
-            {"query": f"{person} {company_name or ''}", "max_results": 3, "include_domains": ["linkedin.com"]}
+            {"query": f"{person} {company_name or ''}", "max_results": 8, "include_domains": ["linkedin.com/in"]}
             for person in people
         ])
 

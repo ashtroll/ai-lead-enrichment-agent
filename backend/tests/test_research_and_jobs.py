@@ -117,6 +117,17 @@ async def test_page_without_company_facts_is_not_called_partial(research, make_p
     assert profile.processing_status == "no_content" and profile.confidence_score == 0.0
 
 
+async def test_tokens_and_cost_are_reported_for_each_company(research, events):
+    result = extracted([("Jane Doe", "CEO")])
+    result.usage_records = [
+        UsageRecord(id=str(n), model="m", call_type="extraction", input_tokens=1000, output_tokens=200,
+                    estimated_cost_usd=0.001) for n in range(2)
+    ]
+    await research(Extractor(result), Search(available=False))
+    usage = next(event for event in events if event.stage == "tracking_cost")
+    assert usage.message == "Groq usage: 2,400 tokens (2,000 in, 400 out), estimated $0.0020"
+
+
 def test_overview_is_limited_to_two_sentences():
     assert first_two_sentences("One is v2.0 now. Two. Three.") == "One is v2.0 now. Two."
 

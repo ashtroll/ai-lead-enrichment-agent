@@ -18,6 +18,11 @@ PRICING_USD_PER_MILLION_TOKENS: dict[str, tuple[float, float]] = {
 }
 
 
+def format_usage(input_tokens: int, output_tokens: int, cost_usd: float | None) -> str:
+    cost = "cost unknown (no price for this model)" if cost_usd is None else f"estimated ${cost_usd:.4f}"
+    return f"{input_tokens + output_tokens:,} tokens ({input_tokens:,} in, {output_tokens:,} out), {cost}"
+
+
 def estimate_cost_usd(model: str, input_tokens: int, output_tokens: int) -> float | None:
     """None when the model has no configured price - an unknown cost is not a zero or a guess."""
     price = PRICING_USD_PER_MILLION_TOKENS.get(model)

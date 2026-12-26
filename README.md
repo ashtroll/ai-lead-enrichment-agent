@@ -122,7 +122,7 @@ Missing information is `null` or an empty list. It is never filled with a guess.
 
 ## Tokens and cost
 
-Token counts are the ones Groq returns with each response. Groq does not return a price, so cost is an estimate: tokens multiplied by the list prices in [`pricing.py`](backend/app/extraction/pricing.py). A model without a listed price shows no cost instead of a guess. Failed calls are recorded too.
+Token counts are the ones Groq returns with each response. Groq does not return a price, so cost is an estimate: tokens multiplied by the list prices in [`pricing.py`](backend/app/extraction/pricing.py). A model without a listed price shows no cost instead of a guess. Failed calls are recorded too. The command line prints tokens and estimated cost for each company and a total for the run; the dashboard shows the same figures.
 
 The run behind the included `output.json` took 93 seconds and made 5 successful calls to `openai/gpt-oss-120b`: 18,848 input and 3,971 output tokens, about **$0.0090** for three companies. A sixth call was rate limited, and the agent waited and tried again.
 

@@ -17,6 +17,7 @@ from app.core.config import OUTPUT_DIR, get_settings
 from app.core.events import ProgressEvent
 from app.core.logging import configure_logging
 from app.db.database import SessionLocal, init_db
+from app.extraction.pricing import format_usage
 from app.services.job_service import create_job, fail_job, run_job
 
 app = typer.Typer(add_completion=False, help="ScoutAI - Autonomous Lead Enrichment Agent CLI")
@@ -57,12 +58,19 @@ def run(
 
     typer.secho(f"ScoutAI - researching {len(all_domains)} domain(s): {', '.join(all_domains)}", fg=typer.colors.CYAN, bold=True)
 
+    usage: dict[str, dict] = {}
+
+    def show(event: ProgressEvent) -> None:
+        _print_event(event)
+        if event.stage == "tracking_cost":
+            usage[event.domain] = event.data
+
     init_db()
     session = SessionLocal()
     job = create_job(session, all_domains, runner="cli")
     try:
         typer.echo(f"Job created: {job.id}\n")
-        profiles = asyncio.run(run_job(session, job.id, all_domains, settings=settings, cli_sink=_print_event))
+        profiles = asyncio.run(run_job(session, job.id, all_domains, settings=settings, cli_sink=show))
     except BaseException:  # including Ctrl+C: do not leave the job marked as running
         fail_job(session, job.id)
         raise
@@ -84,6 +92,22 @@ def run(
         status = p.processing_status
         color = {"success": typer.colors.GREEN, "partial": typer.colors.YELLOW}.get(status, typer.colors.RED)
         typer.secho(f"  - {p.domain}: {status}" + (f" ({p.error_reason})" if p.error_reason else ""), fg=color)
+        if p.domain in usage:
+            typer.echo(f"      {format_usage(**_usage_args(usage[p.domain]))}")
+
+    costs = [item["estimated_cost_usd"] for item in usage.values()]
+    total = format_usage(
+        sum(item["input_tokens"] for item in usage.values()), sum(item["output_tokens"] for item in usage.values()),
+        None if None in costs else sum(costs),
+    )
+    typer.secho(f"Total Groq usage: {total}", bold=True)
+
+
+def _usage_args(data: dict) -> dict:
+    return {
+        "input_tokens": data["input_tokens"], "output_tokens": data["output_tokens"],
+        "cost_usd": data["estimated_cost_usd"],
+    }
 
 
 # A second command also stops Typer from collapsing the app and reading "run" as a domain.

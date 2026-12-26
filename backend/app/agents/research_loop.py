@@ -18,6 +18,7 @@ from app.crawler.discovery import is_about_other_companies, is_file, url_key
 from app.crawler.pipeline import CrawlOutcome, crawl_domain, fetch_named_pages
 from app.extraction.grounding import GroundedLeadership, find_linkedin, ground_evidence, ground_leadership, normalise
 from app.extraction.groq_client import GroqExtractor
+from app.extraction.pricing import format_usage
 from app.schemas.company import CompanyProfile, EvidenceSnippet
 from app.schemas.job import PageCrawlRecord
 from app.schemas.usage import UsageRecord
@@ -81,6 +82,7 @@ async def run_domain_research(
     profile.confidence_score = confidence(profile) if payload is not None else 0.0
     status, reason = classify(crawl, profile if payload is not None else None, error)
     profile.processing_status, profile.error_reason = status.value, reason
+    _report_usage(result.usage_records, emitter, domain)
     emitter.emit(
         "saving_results", f"Saving {domain}: {status.value}, confidence {profile.confidence_score:.2f}", domain=domain,
         status=status.value,
@@ -160,6 +162,17 @@ def _split_by_owner(results: list[dict], domain: str, crawl: CrawlOutcome) -> tu
 def _report_rejections(leaders: GroundedLeadership, emitter: ProgressEmitter, domain: str) -> None:
     for item in leaders.rejected:
         emitter.emit("validating_output", f"Rejected leadership entry {item.name}: {item.reason}", domain=domain)
+
+
+def _report_usage(records: list[UsageRecord], emitter: ProgressEmitter, domain: str) -> None:
+    tokens_in = sum(record.input_tokens for record in records)
+    tokens_out = sum(record.output_tokens for record in records)
+    costs = [record.estimated_cost_usd for record in records]
+    cost = None if None in costs else round(sum(costs), 6)
+    emitter.emit(
+        "tracking_cost", f"Groq usage: {format_usage(tokens_in, tokens_out, cost)}", domain=domain,
+        input_tokens=tokens_in, output_tokens=tokens_out, estimated_cost_usd=cost,
+    )
 
 
 def first_two_sentences(text: str | None) -> str | None:

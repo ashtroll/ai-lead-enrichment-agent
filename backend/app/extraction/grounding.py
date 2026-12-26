@@ -205,9 +205,17 @@ def find_linkedin(name: str, company: str, pages: list[ExtractedPage], snippets:
         if "linkedin.com/in/" not in url:
             continue
         title, content = normalise(snippet.get("title", "")), normalise(snippet.get("content", ""))
-        if (title.startswith(target) or content.startswith(target)) and company in f"{title} {content}":
+        # Profiles are sometimes headed "Jordan D", so a URL spelling the full name also identifies the person.
+        named = title.startswith(target) or content.startswith(target) or _slug_name(url) == target.replace(" ", "")
+        if named and company in f"{title} {content}":
             return url.split("?")[0]
     return None
+
+
+def _slug_name(url: str) -> str:
+    """'/in/ant-wilson-46179937' -> 'antwilson': the name in a profile URL, without LinkedIn's id suffix."""
+    slug = normalise(urlparse(url).path.split("/in/")[-1])
+    return "".join(part for part in slug.split() if not any(ch.isdigit() for ch in part))
 
 
 def ground_evidence(evidence: list[EvidenceSnippet], pages: list[ExtractedPage]) -> list[EvidenceSnippet]:

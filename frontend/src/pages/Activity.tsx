@@ -16,6 +16,7 @@ export const STAGE_LABEL: Record<string, string> = {
   retrying: 'Retrying',
   validating_output: 'Checking',
   performing_external_search: 'Web search',
+  tracking_cost: 'Usage',
   saving_results: 'Saved',
   domain_crashed: 'Failed',
   domain_rejected: 'Not valid',

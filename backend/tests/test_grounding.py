@@ -83,6 +83,16 @@ def test_linkedin_needs_matching_person_and_company():
     assert find_linkedin("Jane Doe", "acme", [], result("# John Roe, works with Jane Doe at Acme")) is None
 
 
+def test_linkedin_url_spelling_the_full_name_identifies_the_person():
+    def result(url, text="# Jane D Founder at Acme"):
+        return find_linkedin("Jane Doe", "acme", [], [{"url": url, "title": url, "content": text}])
+
+    assert result("https://www.linkedin.com/in/janedoe") == "https://www.linkedin.com/in/janedoe"
+    assert result("https://www.linkedin.com/in/jane-doe-46179937") == "https://www.linkedin.com/in/jane-doe-46179937"
+    assert result("https://www.linkedin.com/in/janet-doe") is None
+    assert result("https://www.linkedin.com/in/janedoe", "# Jane D Student at Elsewhere") is None
+
+
 def test_altered_quotes_are_dropped_and_wrong_urls_corrected(make_page):
     page = make_page("Acme builds rockets for space agencies.")
     kept = ground_evidence([

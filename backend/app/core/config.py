@@ -48,7 +48,7 @@ class Settings(BaseSettings):
 
     # --- Agent loop bonus ---
     enable_agentic_search: bool = Field(default=True, alias="ENABLE_AGENTIC_SEARCH")
-    max_search_queries_per_domain: int = Field(default=6, alias="MAX_SEARCH_QUERIES_PER_DOMAIN")
+    max_search_queries_per_domain: int = Field(default=8, alias="MAX_SEARCH_QUERIES_PER_DOMAIN")
 
     # --- Persistence ---
     database_url: str = Field(default=f"sqlite:///{BACKEND_DIR}/scoutai.db", alias="DATABASE_URL")
